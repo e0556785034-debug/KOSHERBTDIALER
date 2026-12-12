@@ -1,0 +1,11 @@
+<resources>
+    <color name="bg">#0F1418</color>
+    <color name="panel">#182026</color>
+    <color name="key">#222C34</color>
+    <color name="key_pressed">#33414C</color>
+    <color name="text">#F2F5F7</color>
+    <color name="text_dim">#8A98A3</color>
+    <color name="green">#2ECC71</color>
+    <color name="red">#E5484D</color>
+    <color name="blue">#4DA3FF</color>
+</resources>

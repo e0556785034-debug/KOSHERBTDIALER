@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">חייגן בלוטות\'</string>
+    <string name="not_supported">המכשיר אינו תומך בדיבורית בלוטות\' (HFP Client)</string>
+</resources>
