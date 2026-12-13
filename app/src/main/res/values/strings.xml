@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">חייגן בלוטות\'</string>
-    <string name="not_supported">המכשיר אינו תומך בדיבורית בלוטות\' (HFP Client)</string>
+    <string name="not_supported">המכשיר אינו תומך בדיבורית בלוטות\'</string>
+    <string name="w_status">מצב הטלפון</string>
+    <string name="w_status_desc">קליטה, סוללה וחיבור</string>
+    <string name="w_fav">אנשי קשר מועדפים</string>
+    <string name="w_fav_desc">חיוג בלחיצה אחת</string>
+    <string name="w_quick">חיוג מהיר</string>
+    <string name="w_quick_desc">חייגן וחיוג חוזר</string>
 </resources>

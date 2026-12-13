@@ -4,30 +4,43 @@
     android:layout_height="match_parent"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="20dp">
-
+    android:padding="18dp">
     <TextView
         android:id="@+id/call_state"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/text_dim"
-        android:textSize="20sp" />
+        android:layout_marginTop="6dp"
+        android:textColor="@color/accent"
+        android:textSize="16sp" />
+    <ImageView
+        android:id="@+id/call_photo"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_marginTop="10dp"
+        android:importantForAccessibility="no" />
+    <TextView
+        android:id="@+id/call_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:textColor="@color/text"
+        android:textSize="28sp"
+        android:textStyle="bold" />
     <TextView
         android:id="@+id/call_number"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:textColor="@color/text"
+        android:textColor="@color/text_dim"
         android:textDirection="ltr"
-        android:textSize="40sp"
-        android:textStyle="bold" />
+        android:textSize="16sp" />
     <Chronometer
         android:id="@+id/call_timer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:textColor="@color/green"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:visibility="gone" />
     <TextView
         android:id="@+id/dtmf_digits"
@@ -35,8 +48,7 @@
         android:layout_height="wrap_content"
         android:textColor="@color/text_dim"
         android:textDirection="ltr"
-        android:textSize="22sp" />
-
+        android:textSize="20sp" />
     <LinearLayout
         android:id="@+id/dtmf_pad"
         android:layout_width="match_parent"
@@ -44,60 +56,45 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:visibility="gone">
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/d1" style="@style/Key" android:textSize="24sp" android:text="1" />
-                <Button android:id="@+id/d2" style="@style/Key" android:textSize="24sp" android:text="2" />
-                <Button android:id="@+id/d3" style="@style/Key" android:textSize="24sp" android:text="3" />
-            </LinearLayout>
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/d4" style="@style/Key" android:textSize="24sp" android:text="4" />
-                <Button android:id="@+id/d5" style="@style/Key" android:textSize="24sp" android:text="5" />
-                <Button android:id="@+id/d6" style="@style/Key" android:textSize="24sp" android:text="6" />
-            </LinearLayout>
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/d7" style="@style/Key" android:textSize="24sp" android:text="7" />
-                <Button android:id="@+id/d8" style="@style/Key" android:textSize="24sp" android:text="8" />
-                <Button android:id="@+id/d9" style="@style/Key" android:textSize="24sp" android:text="9" />
-            </LinearLayout>
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/dstar" style="@style/Key" android:textSize="24sp" android:text="*" />
-                <Button android:id="@+id/d0" style="@style/Key" android:textSize="24sp" android:text="0" />
-                <Button android:id="@+id/dhash" style="@style/Key" android:textSize="24sp" android:text="#" />
-            </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/d1" style="@style/Key" android:textSize="22sp" android:text="1" />
+            <Button android:id="@+id/d2" style="@style/Key" android:textSize="22sp" android:text="2" />
+            <Button android:id="@+id/d3" style="@style/Key" android:textSize="22sp" android:text="3" />
+        </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/d4" style="@style/Key" android:textSize="22sp" android:text="4" />
+            <Button android:id="@+id/d5" style="@style/Key" android:textSize="22sp" android:text="5" />
+            <Button android:id="@+id/d6" style="@style/Key" android:textSize="22sp" android:text="6" />
+        </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/d7" style="@style/Key" android:textSize="22sp" android:text="7" />
+            <Button android:id="@+id/d8" style="@style/Key" android:textSize="22sp" android:text="8" />
+            <Button android:id="@+id/d9" style="@style/Key" android:textSize="22sp" android:text="9" />
+        </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/dstar" style="@style/Key" android:textSize="22sp" android:text="*" />
+            <Button android:id="@+id/d0" style="@style/Key" android:textSize="22sp" android:text="0" />
+            <Button android:id="@+id/dhash" style="@style/Key" android:textSize="22sp" android:text="#" />
+        </LinearLayout>
     </LinearLayout>
-
     <View
         android:layout_width="1dp"
         android:layout_height="0dp"
         android:layout_weight="0.01" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
-        <Button android:id="@+id/btn_mute" style="@style/CallBtn" android:text="השתק" />
-        <Button android:id="@+id/btn_keypad" style="@style/CallBtn" android:text="מקלדת" />
-        <Button android:id="@+id/btn_audio" style="@style/CallBtn" android:text="העבר לנגן" />
+        <Button android:id="@+id/btn_mute" style="@style/CallBtn" android:layout_height="58dp" android:text="השתק" />
+        <Button android:id="@+id/btn_keypad" style="@style/CallBtn" android:layout_height="58dp" android:text="מקלדת" />
+        <Button android:id="@+id/btn_audio" style="@style/CallBtn" android:layout_height="58dp" android:text="העבר לנגן" />
     </LinearLayout>
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal">
-        <Button
-            android:id="@+id/btn_answer"
-            style="@style/CallBtn"
-            android:layout_height="84dp"
-            android:background="@drawable/bg_green"
-            android:text="ענה"
-            android:textSize="22sp" />
-        <Button
-            android:id="@+id/btn_hangup"
-            style="@style/CallBtn"
-            android:layout_height="84dp"
-            android:background="@drawable/bg_red"
-            android:text="נתק"
-            android:textSize="22sp" />
+        <Button android:id="@+id/btn_answer" style="@style/CallBtn" android:layout_height="70dp" android:background="@drawable/bg_green" android:text="ענה" android:textColor="#0B0F1A" android:textSize="20sp" android:textStyle="bold" />
+        <Button android:id="@+id/btn_hangup" style="@style/CallBtn" android:layout_height="70dp" android:background="@drawable/bg_red" android:text="נתק" android:textSize="20sp" android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

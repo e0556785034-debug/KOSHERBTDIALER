@@ -14,6 +14,9 @@ import androidx.appcompat.app.AppCompatActivity
 class InCallActivity : AppCompatActivity() {
 
     private lateinit var nameView: TextView
+    private lateinit var subView: TextView
+    private lateinit var photoView: android.widget.ImageView
+    private var shownNumber: String? = null
     private lateinit var stateView: TextView
     private lateinit var timer: Chronometer
     private lateinit var btnAnswer: Button
@@ -41,7 +44,9 @@ class InCallActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContentView(R.layout.activity_in_call)
 
-        nameView = findViewById(R.id.call_number)
+        nameView = findViewById(R.id.call_name)
+        subView = findViewById(R.id.call_number)
+        photoView = findViewById(R.id.call_photo)
         stateView = findViewById(R.id.call_state)
         timer = findViewById(R.id.call_timer)
         btnAnswer = findViewById(R.id.btn_answer)
@@ -52,9 +57,10 @@ class InCallActivity : AppCompatActivity() {
         keypad = findViewById(R.id.dtmf_pad)
         dtmfView = findViewById(R.id.dtmf_digits)
 
-        btnAnswer.setOnClickListener { ctrl?.accept() }
+        btnAnswer.setOnClickListener { Ringer.stop(); ctrl?.accept() }
         btnHangup.setOnClickListener {
             val c = CallStore.primaryCall()
+            Ringer.stop()
             if (c?.state == Hfp.CALL_INCOMING) ctrl?.reject() else ctrl?.hangup(c)
         }
         btnMute.setOnClickListener {
@@ -93,7 +99,15 @@ class InCallActivity : AppCompatActivity() {
             audio.isMicrophoneMute = false
             finish(); return
         }
-        nameView.text = call.number.ifEmpty { "מספר חסוי" }
+        val contact = Contacts.findByNumber(this, call.number)
+        val display = contact?.name ?: call.number.ifEmpty { "מספר חסוי" }
+        nameView.text = display
+        subView.text = if (contact != null) call.number else ""
+        if (shownNumber != call.number) {
+            shownNumber = call.number
+            val size = (130 * resources.displayMetrics.density).toInt()
+            photoView.setImageBitmap(Contacts.avatar(this, contact, display, size))
+        }
         stateView.text = when (call.state) {
             Hfp.CALL_INCOMING -> "שיחה נכנסת"
             Hfp.CALL_WAITING -> "שיחה ממתינה"

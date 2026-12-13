@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:gravity="center_vertical"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal">
+        <View android:layout_width="48dp" android:layout_height="1dp" />
+        <TextView
+            android:id="@+id/number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="start"
+            android:fontFamily="sans-serif-light"
+            android:gravity="center"
+            android:singleLine="true"
+            android:textColor="@color/text"
+            android:textSize="32sp" />
+        <ImageButton
+            android:id="@+id/btn_backspace"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="מחק"
+            android:src="@drawable/ic_backspace" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/match_name"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:gravity="center"
+        android:textColor="@color/accent"
+        android:textSize="14sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/k1" style="@style/Key" android:textSize="26sp" android:text="1" />
+            <Button android:id="@+id/k2" style="@style/Key" android:textSize="26sp" android:text="2" />
+            <Button android:id="@+id/k3" style="@style/Key" android:textSize="26sp" android:text="3" />
+        </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/k4" style="@style/Key" android:textSize="26sp" android:text="4" />
+            <Button android:id="@+id/k5" style="@style/Key" android:textSize="26sp" android:text="5" />
+            <Button android:id="@+id/k6" style="@style/Key" android:textSize="26sp" android:text="6" />
+        </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/k7" style="@style/Key" android:textSize="26sp" android:text="7" />
+            <Button android:id="@+id/k8" style="@style/Key" android:textSize="26sp" android:text="8" />
+            <Button android:id="@+id/k9" style="@style/Key" android:textSize="26sp" android:text="9" />
+        </LinearLayout>
+        <LinearLayout style="@style/KeyRow">
+            <Button android:id="@+id/kstar" style="@style/Key" android:textSize="26sp" android:text="*" />
+            <Button android:id="@+id/k0" style="@style/Key" android:textSize="26sp" android:text="0" />
+            <Button android:id="@+id/khash" style="@style/Key" android:textSize="26sp" android:text="#" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageButton
+        android:id="@+id/btn_call"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_green"
+        android:contentDescription="חייג"
+        android:elevation="6dp"
+        android:src="@drawable/ic_phone" />
+</LinearLayout>

@@ -10,6 +10,7 @@ import org.json.JSONObject
 object CallStore {
     var controller: HfpController? = null
     var supported: Boolean = true
+    var proxyReady: Boolean = false
     var deviceName: String? = null
     var connected: Boolean = false
     var audioOnCar: Boolean = false
@@ -64,6 +65,12 @@ object CallLog {
 }
 
 object Prefs {
+    private fun sp(ctx: Context) = ctx.getSharedPreferences("settings", 0)
+    fun ringtone(ctx: Context): String? = sp(ctx).getString("ringtone", null)
+    fun setRingtone(ctx: Context, uri: String?) = sp(ctx).edit().putString("ringtone", uri).apply()
+    fun pauseMusic(ctx: Context): Boolean = sp(ctx).getBoolean("pause_music", true)
+    fun setPauseMusic(ctx: Context, v: Boolean) = sp(ctx).edit().putBoolean("pause_music", v).apply()
+
     fun lastDevice(ctx: Context): String? =
         ctx.getSharedPreferences("settings", 0).getString("last_device", null)
     fun setLastDevice(ctx: Context, addr: String) =

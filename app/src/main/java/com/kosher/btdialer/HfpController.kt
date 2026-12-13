@@ -160,6 +160,12 @@ class HfpController(private val context: Context) {
         return call("disconnectAudio", d) as? Boolean ?: false
     }
 
+    /** קליטה, סוללה ומפעיל – מצב נוכחי מהטלפון */
+    fun agEvents(): android.os.Bundle? {
+        val d = connectedDevice() ?: return null
+        return call("getCurrentAgEvents", d) as? android.os.Bundle
+    }
+
     fun sendDtmf(ch: Char) {
         val d = connectedDevice() ?: return
         call("sendDTMF", d, ch.code.toByte())

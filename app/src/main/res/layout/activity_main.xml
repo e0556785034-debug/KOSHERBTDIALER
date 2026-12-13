@@ -1,157 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    android:orientation="vertical"
+    android:padding="10dp">
 
-    <!-- חייגן -->
+    <!-- כרטיס מצב: הטלפון המחובר + מחווני קליטה וסוללה אמיתיים -->
     <LinearLayout
-        android:id="@+id/panel_dial"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_margin="6dp"
-        android:background="@drawable/bg_panel"
-        android:orientation="vertical"
-        android:padding="12dp">
-
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/status"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/info"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_dim"
-                    android:textSize="13sp" />
-            </LinearLayout>
-            <Button
-                android:id="@+id/btn_device"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_key"
-                android:paddingHorizontal="16dp"
-                android:stateListAnimator="@null"
-                android:text="בחר טלפון"
-                android:textColor="@color/text" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:layoutDirection="ltr"
-            android:orientation="horizontal">
-            <TextView
-                android:id="@+id/number"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:ellipsize="start"
-                android:gravity="center"
-                android:singleLine="true"
-                android:textColor="@color/text"
-                android:textSize="34sp" />
-            <ImageButton
-                android:id="@+id/btn_backspace"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="מחק"
-                android:src="@drawable/ic_backspace" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="vertical">
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/k1" style="@style/Key" android:textSize="28sp" android:text="1" />
-                <Button android:id="@+id/k2" style="@style/Key" android:textSize="28sp" android:text="2" />
-                <Button android:id="@+id/k3" style="@style/Key" android:textSize="28sp" android:text="3" />
-            </LinearLayout>
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/k4" style="@style/Key" android:textSize="28sp" android:text="4" />
-                <Button android:id="@+id/k5" style="@style/Key" android:textSize="28sp" android:text="5" />
-                <Button android:id="@+id/k6" style="@style/Key" android:textSize="28sp" android:text="6" />
-            </LinearLayout>
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/k7" style="@style/Key" android:textSize="28sp" android:text="7" />
-                <Button android:id="@+id/k8" style="@style/Key" android:textSize="28sp" android:text="8" />
-                <Button android:id="@+id/k9" style="@style/Key" android:textSize="28sp" android:text="9" />
-            </LinearLayout>
-            <LinearLayout style="@style/KeyRow">
-                <Button android:id="@+id/kstar" style="@style/Key" android:textSize="28sp" android:text="*" />
-                <Button android:id="@+id/k0" style="@style/Key" android:textSize="28sp" android:text="0" />
-                <Button android:id="@+id/khash" style="@style/Key" android:textSize="28sp" android:text="#" />
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal">
+                <com.kosher.btdialer.SignalView
+                    android:id="@+id/signal"
+                    android:layout_width="30dp"
+                    android:layout_height="18dp" />
+                <com.kosher.btdialer.BatteryView
+                    android:id="@+id/battery"
+                    android:layout_width="32dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="12dp" />
+                <TextView
+                    android:id="@+id/battery_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:textColor="@color/text"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/operator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:textColor="@color/text_dim"
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btn_call"
-            android:layout_width="match_parent"
-            android:layout_height="68dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_green"
-            android:contentDescription="חייג"
-            android:src="@drawable/ic_phone" />
+        <Button
+            android:id="@+id/btn_device"
+            style="@style/Pill"
+            android:text="בחר טלפון" />
     </LinearLayout>
 
-    <!-- שיחות אחרונות -->
-    <LinearLayout
-        android:id="@+id/panel_recent"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_margin="6dp"
-        android:background="@drawable/bg_panel"
-        android:orientation="vertical"
-        android:padding="12dp">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical">
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="שיחות אחרונות"
-                android:textColor="@color/text"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/btn_clear_log"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:text="נקה"
-                android:textColor="@color/text_dim" />
+        android:layout_marginTop="8dp">
+        <include android:id="@+id/page_dial" layout="@layout/page_dial" />
+        <include android:id="@+id/page_contacts" layout="@layout/page_contacts" android:visibility="gone" />
+        <include android:id="@+id/page_recent" layout="@layout/page_recent" android:visibility="gone" />
+        <include android:id="@+id/page_settings" layout="@layout/page_settings" android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_tabbar"
+        android:orientation="horizontal">
+        <LinearLayout android:id="@+id/tab_dial" style="@style/Tab">
+            <ImageView android:id="@+id/tab_dial_icon" style="@style/TabIcon" android:src="@drawable/ic_dialpad" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tab_dial_label" style="@style/TabLabel" android:text="חייגן" />
         </LinearLayout>
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-            <LinearLayout
-                android:id="@+id/recent_list"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-        </ScrollView>
+        <LinearLayout android:id="@+id/tab_contacts" style="@style/Tab">
+            <ImageView android:id="@+id/tab_contacts_icon" style="@style/TabIcon" android:src="@drawable/ic_person" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tab_contacts_label" style="@style/TabLabel" android:text="אנשי קשר" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/tab_recent" style="@style/Tab">
+            <ImageView android:id="@+id/tab_recent_icon" style="@style/TabIcon" android:src="@drawable/ic_history" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tab_recent_label" style="@style/TabLabel" android:text="אחרונות" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/tab_settings" style="@style/Tab">
+            <ImageView android:id="@+id/tab_settings_icon" style="@style/TabIcon" android:src="@drawable/ic_tune" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/tab_settings_label" style="@style/TabLabel" android:text="הגדרות" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

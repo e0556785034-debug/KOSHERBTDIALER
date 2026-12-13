@@ -52,12 +52,22 @@ class HfpService : Service() {
         CallStore.controller = controller
         controller.onReady = {
             main.post {
+                CallStore.proxyReady = true
+                CallStore.supported = true
                 refreshFromProxy()
                 autoConnect()
             }
         }
         CallStore.supported = controller.start()
         CallStore.notifyChanged()
+        // אם פרופיל הדיבורית לא עלה תוך 8 שניות – המכשיר לא תומך בו
+        main.postDelayed({
+            if (!CallStore.proxyReady) {
+                CallStore.supported = false
+                CallStore.notifyChanged()
+                updateStatus()
+            }
+        }, 8000)
 
         val f = IntentFilter().apply {
             addAction(Hfp.ACTION_CONNECTION_STATE_CHANGED)
@@ -71,6 +81,7 @@ class HfpService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
 
     override fun onDestroy() {
+        Ringer.stop(); CallAudio.release(this)
         runCatching { unregisterReceiver(receiver) }
         controller.stop()
         CallStore.controller = null
@@ -94,8 +105,10 @@ class HfpService : Service() {
         CallStore.deviceName = d?.name
         CallStore.calls.clear()
         controller.currentCalls().forEach { CallStore.calls[it.id] = it }
+        readAgEvents(controller.agEvents())
         CallStore.notifyChanged()
         updateStatus()
+        Widgets.updateAll(this)
     }
 
     /** חיבור אוטומטי לטלפון האחרון */
@@ -114,26 +127,36 @@ class HfpService : Service() {
                     val dev = i.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
                     CallStore.connected = state == BluetoothProfile.STATE_CONNECTED
                     CallStore.deviceName = if (CallStore.connected) dev?.name else null
-                    if (CallStore.connected) dev?.address?.let { Prefs.setLastDevice(c, it) }
-                    else { CallStore.calls.clear(); cancelCallNotification() }
+                    if (CallStore.connected) {
+                        dev?.address?.let { Prefs.setLastDevice(c, it) }
+                        main.postDelayed({ readAgEvents(controller.agEvents()); CallStore.notifyChanged(); Widgets.updateAll(c) }, 1500)
+                    } else {
+                        CallStore.calls.clear(); cancelCallNotification()
+                        CallStore.signal = -1; CallStore.battery = -1; CallStore.operator = null
+                        Ringer.stop(); CallAudio.release(c)
+                    }
                     updateStatus()
                 }
                 Hfp.ACTION_AUDIO_STATE_CHANGED -> {
                     CallStore.audioOnCar =
                         i.getIntExtra(BluetoothProfile.EXTRA_STATE, -1) == Hfp.AUDIO_CONNECTED
                 }
-                Hfp.ACTION_AG_EVENT -> {
-                    if (i.hasExtra(Hfp.EXTRA_SIGNAL)) CallStore.signal = i.getIntExtra(Hfp.EXTRA_SIGNAL, -1)
-                    if (i.hasExtra(Hfp.EXTRA_BATTERY)) CallStore.battery = i.getIntExtra(Hfp.EXTRA_BATTERY, -1)
-                    i.getStringExtra(Hfp.EXTRA_OPERATOR)?.let { CallStore.operator = it }
-                }
+                Hfp.ACTION_AG_EVENT -> readAgEvents(i.extras)
                 Hfp.ACTION_CALL_CHANGED -> {
                     @Suppress("DEPRECATION")
                     HfCall.from(i.extras?.get(Hfp.EXTRA_CALL))?.let { onCall(it) }
                 }
             }
             CallStore.notifyChanged()
+            Widgets.updateAll(c)
         }
+    }
+
+    private fun readAgEvents(b: android.os.Bundle?) {
+        b ?: return
+        if (b.containsKey(Hfp.EXTRA_SIGNAL)) CallStore.signal = b.getInt(Hfp.EXTRA_SIGNAL, -1)
+        if (b.containsKey(Hfp.EXTRA_BATTERY)) CallStore.battery = b.getInt(Hfp.EXTRA_BATTERY, -1)
+        b.getString(Hfp.EXTRA_OPERATOR)?.let { CallStore.operator = it }
     }
 
     private fun onCall(call: HfCall) {
@@ -159,6 +182,12 @@ class HfpService : Service() {
         } else {
             CallStore.calls[call.id] = call
         }
+
+        // צלצול + עצירת מוזיקה
+        val active = CallStore.activeCalls()
+        val ringing = active.firstOrNull { it.state == Hfp.CALL_INCOMING }
+        if (ringing != null) { if (!Ringer.isRinging) Ringer.start(this, ringing.number) } else Ringer.stop()
+        if (active.isNotEmpty()) CallAudio.acquire(this) else CallAudio.release(this)
 
         if (CallStore.activeCalls().isEmpty()) {
             cancelCallNotification()
@@ -207,7 +236,8 @@ class HfpService : Service() {
         val n = NotificationCompat.Builder(this, CH_CALL)
             .setSmallIcon(R.drawable.ic_phone)
             .setContentTitle(if (incoming) "שיחה נכנסת" else "שיחה פעילה")
-            .setContentText(CallStore.primaryCall()?.number?.ifEmpty { "מספר חסוי" })
+            .setContentText(CallStore.primaryCall()?.number?.let { n ->
+                Contacts.findByNumber(this, n)?.name ?: n.ifEmpty { "מספר חסוי" } })
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setOngoing(true)
